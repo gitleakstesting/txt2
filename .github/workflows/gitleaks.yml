@@ -9,29 +9,26 @@ jobs:
   gitleaks:
     runs-on: ubuntu-latest
     steps:
-      # Step 1: Checkout repo
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0   # full Git history
+          fetch-depth: 0
 
-      # Step 2: Run Gitleaks using official Action
       - name: Run Gitleaks
         uses: zricethezav/gitleaks-action@v2
-        github-token: ${{ secrets.GITHUB_TOKEN }} 
         with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           scan-path: .
-          config-path: gitleaks.toml    # your custom rules
+          config-path: gitleaks.toml
           format: sarif
           output-path: gitleaks-results.sarif
           verbose: true
-          no-git: true                   # scan all files, not just git commits
+          no-git: true
           redact: true
           exit-code: 2
         env:
-           GITLEAKS_LICENSE: "FF2062-5126C7-2E2CD7-38B07D-25F736-V3"
-           
-      # Step 3: Upload scan report as artifact
+          GITLEAKS_LICENSE: "FF2062-5126C7-2E2CD7-38B07D-25F736-V3"
+
       - name: Upload SARIF report
         uses: actions/upload-artifact@v4
         with:
